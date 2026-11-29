@@ -26,7 +26,7 @@ src_install() {
 		"${FILESDIR}/30-vm.conf" \
 		"${FILESDIR}/30-splitlock.conf"
 
-	insinto "$(udev_get_udevdir)/rules.d"
+	insinto "$(get_udevdir)/rules.d"
 	doins "${FILESDIR}/99-fragtoo-uinput.rules"
 
 	exeinto /usr/libexec/fragtoo-handheld
