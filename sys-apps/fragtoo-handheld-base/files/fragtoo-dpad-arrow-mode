@@ -3,6 +3,7 @@ set -euo pipefail
 
 mode="${1:-toggle}"
 state_file="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/fragtoo-dpad-arrow-mode"
+mkdir -p "$(dirname "${state_file}")"
 
 case "${mode}" in
 	on|1|true)
