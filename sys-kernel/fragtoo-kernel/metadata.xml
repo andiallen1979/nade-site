@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <use>
+    <flag name="valve">Build from Valve's evlaV/linux-integration 7.2.7-valve2 tree instead of upstream Linux 7.2.7</flag>
+    <flag name="rust">Enable Rust kernel support (requires dev-lang/rust and dev-util/bindgen)</flag>
+    <flag name="debug">Enable DWARF5 debug info and BTF (requires dev-util/pahole)</flag>
+  </use>
+</pkgmetadata>
