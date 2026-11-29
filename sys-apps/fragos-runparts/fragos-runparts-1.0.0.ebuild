@@ -24,10 +24,8 @@ src_install() {
 
     if use gamemode; then
         dobin "${FILESDIR}/steamos-session-select"
-        dobin "${FILESDIR}/gamescope-session"
 
         insinto /usr/share/wayland-sessions
-        doins "${FILESDIR}/gamescope-session.desktop"
         insinto /etc/sudoers.d
         insopts -m0440
         newins "${FILESDIR}/fragos-session-switch.sudoers" fragos-session-switch
