@@ -2,7 +2,7 @@ EAPI=8
 inherit cmake
 DESCRIPTION="Functional programming language for real-time signal processing"
 HOMEPAGE="https://grame.fr"
-SRC_URI="https://github.com{PV}/faust-${PV}.tar.gz"
+SRC_URI="https://github.com/grame-cncm/faust/releases/download/${PV}/faust-${PV}.tar.gz -> faust-${PV}.tar.gz https://github.com/grame-cncm/faust/archive/refs/tags/${PV}.tar.gz -> faust-${PV}.tar.gz"
 LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
