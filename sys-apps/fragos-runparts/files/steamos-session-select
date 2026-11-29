@@ -2,6 +2,8 @@
 set -eu
 
 ONESHOT="/etc/sddm.conf.d/99-nade-oneshot.conf"
+DESKTOP_USER_FILE="/var/lib/nade/desktop-user"
+APPLIANCE_USER="deck"
 
 case "${1:-plasma}" in
     --apply-oneshot)
@@ -22,9 +24,15 @@ CONF
         ;;
     plasma|desktop)
         SESSION="plasma.desktop"
+        if [ -s "${DESKTOP_USER_FILE}" ]; then
+            TARGET_USER="$(cat "${DESKTOP_USER_FILE}")"
+        else
+            TARGET_USER="${APPLIANCE_USER}"
+        fi
         ;;
     gamescope|gamemode)
         SESSION="gamescope-session.desktop"
+        TARGET_USER="${APPLIANCE_USER}"
         ;;
     *)
         echo "Usage: $0 [plasma|gamescope]" >&2
@@ -33,7 +41,7 @@ CONF
 esac
 
 CURRENT_USER="${USER:-$(id -un)}"
-sudo -n /usr/bin/steamos-session-select --apply-oneshot "${CURRENT_USER}" "${SESSION}"
+sudo -n /usr/bin/steamos-session-select --apply-oneshot "${TARGET_USER}" "${SESSION}"
 
 if [ "${SESSION}" = "plasma.desktop" ]; then
     steam -shutdown 2>/dev/null || pkill -TERM -u "${CURRENT_USER}" gamescope || true

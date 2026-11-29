@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=gamescope
+export STEAM_USE_DYNAMIC_VRS=1
+export RADV_FORCE_VRS_CONFIG_FILE=/tmp/radv_vrs.conf
+export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0
+export GAMESCOPE_WAYLAND_DISPLAY=gamescope-0
+
+# Clear any one-shot desktop override once a session starts so cold reboots return to Game Mode
+sudo -n /usr/bin/steamos-session-select --clear-oneshot 2>/dev/null || true
+
+exec /usr/bin/gamescope \
+    -e \
+    -w 1280 -h 800 \
+    -r 60 \
+    --xwayland-count 2 \
+    --default-touch-mode 4 \
+    --hide-cursor-delay 3000 \
+    --fade-out-duration 200 \
+    -- /usr/bin/steam -steamos3 -steampal -steamdeck -gamepadui

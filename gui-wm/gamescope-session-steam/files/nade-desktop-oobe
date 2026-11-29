@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+
+DESKTOP_USER_FILE="/var/lib/nade/desktop-user"
+[ -s "${DESKTOP_USER_FILE}" ] && exit 0
+
+NEW_USER=$(kdialog --title "Desktop Mode First-Time Setup" \
+    --inputbox "Create your local Desktop Mode administrator username:" "andi") || exit 0
+NEW_USER=$(echo "${NEW_USER}" | tr -cd 'a-z0-9_-')
+[ -z "${NEW_USER}" ] && exit 1
+
+NEW_PASS=$(kdialog --title "Desktop Mode First-Time Setup" \
+    --password "Set password for ${NEW_USER} (used for sudo and desktop login):") || exit 0
+[ -z "${NEW_PASS}" ] && exit 1
+
+sudo -n /usr/libexec/nade-create-desktop-user "${NEW_USER}" "${NEW_PASS}"
+exec /usr/bin/steamos-session-select plasma

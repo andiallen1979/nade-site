@@ -1,0 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+
+DESKTOP_USER_FILE="/var/lib/nade/desktop-user"
+[ -s "${DESKTOP_USER_FILE}" ] && exit 0
+
+NEW_USER="${1:?missing username}"
+NEW_PASS="${2:?missing password}"
+
+case "${NEW_USER}" in
+    root|deck|sddm|nobody) echo "Reserved username" >&2; exit 1 ;;
+esac
+
+if ! id "${NEW_USER}" >/dev/null 2>&1; then
+    useradd -m -G wheel,video,audio,input,render,seat -s /bin/bash "${NEW_USER}"
+fi
+echo "${NEW_USER}:${NEW_PASS}" | chpasswd
+TARGET_IDS=$(awk -F: -v u="${NEW_USER}" '$1 == u {print $3":"$4}' /etc/passwd)
+mkdir -p "/home/${NEW_USER}"
+chown -R "${TARGET_IDS}" "/home/${NEW_USER}"
+
+mkdir -p "/home/${NEW_USER}/Desktop"
+cat > "/home/${NEW_USER}/Desktop/Return-to-Gaming-Mode.desktop" <<DESK
+[Desktop Entry]
+Name=Return to Gaming Mode
+Exec=/usr/bin/steamos-session-select gamescope
+Icon=steam
+Terminal=false
+Type=Application
+DESK
+chmod +x "/home/${NEW_USER}/Desktop/Return-to-Gaming-Mode.desktop"
+chown -R "${TARGET_IDS}" "/home/${NEW_USER}/Desktop"
+
+mkdir -p /var/lib/nade
+echo "${NEW_USER}" > "${DESKTOP_USER_FILE}"

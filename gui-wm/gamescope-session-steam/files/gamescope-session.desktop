@@ -1,0 +1,7 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=Gaming Mode (Gamescope)
+Comment=SteamOS-style Gamescope session
+Exec=/usr/bin/gamescope-session
+Type=Application
+DesktopNames=gamescope

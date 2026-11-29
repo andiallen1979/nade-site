@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nade Desktop First-Run Setup
+Exec=/usr/bin/nade-desktop-oobe
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=1
