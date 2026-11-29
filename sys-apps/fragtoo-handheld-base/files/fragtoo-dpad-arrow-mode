@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode="${1:-toggle}"
+state_file="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/fragtoo-dpad-arrow-mode"
+
+case "${mode}" in
+	on|1|true)
+		printf '1\n' > "${state_file}"
+		;;
+	off|0|false)
+		printf '0\n' > "${state_file}"
+		;;
+	toggle)
+		if [[ -f "${state_file}" ]] && [[ "$(cat "${state_file}")" == "1" ]]; then
+			printf '0\n' > "${state_file}"
+		else
+			printf '1\n' > "${state_file}"
+		fi
+		;;
+	status)
+		cat "${state_file}" 2>/dev/null || printf '0\n'
+		exit 0
+		;;
+	*)
+		printf 'Usage: %s {on|off|toggle|status}\n' "${0##*/}" >&2
+		exit 2
+		;;
+esac
+
+if command -v busctl >/dev/null 2>&1; then
+	val="$(cat "${state_file}")"
+	busctl --system set-property org.shadowblip.InputPlumber \
+		/org/shadowblip/InputPlumber/CompositeDevices/0 \
+		org.shadowblip.Input.CompositeDevice TargetInputType s \
+		"$([[ "${val}" == "1" ]] && printf 'keyboard' || printf 'x-box-360')" 2>/dev/null || true
+fi
