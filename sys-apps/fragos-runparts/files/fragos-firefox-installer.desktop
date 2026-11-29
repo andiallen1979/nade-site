@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Install Firefox (Discover)
+GenericName=Web Browser
+Comment=Install or launch Mozilla Firefox via Discover
+Exec=/usr/bin/fragos-firefox-stub %u
+Icon=firefox
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;

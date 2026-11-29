@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+    <use>
+        <flag name="flatpak">Configure Flathub on first boot and install the Firefox Discover stub</flag>
+        <flag name="gamemode">Install multi-user Gamescope session and steamos-session-select switcher</flag>
+        <flag name="nopass">Allow passwordless SDDM login for members of the nopasswdlogin group</flag>
+    </use>
+</pkgmetadata>

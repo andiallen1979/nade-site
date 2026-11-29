@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Fragtoo
+Description=One-tap passwordless handheld user-icon theme for nade
+Author=andiallen1979
+License=MIT
+Type=sddm-theme
+Version=1.0.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

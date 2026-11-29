@@ -1,10 +1,12 @@
 EAPI=8
 
-DESCRIPTION="Fragtoo Ronan (light) and Ruby (dark) golden-hour themes and switcher"
+DESCRIPTION="Fragtoo Ronan/Ruby CSS themes and Plasma theme switcher"
 HOMEPAGE="https://github.com/andiallen1979/nade-site"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 amd64"
+
+RDEPEND="!<x11-themes/fragtoo-theme-2.0.0"
 
 S="${WORKDIR}"
 
@@ -12,8 +14,6 @@ src_install() {
 	insinto /usr/share/fragtoo-theme
 	doins "${FILESDIR}/ronan.css"
 	doins "${FILESDIR}/ruby.css"
-	doins "${FILESDIR}/ronan.png"
-	doins "${FILESDIR}/ruby.png"
 
 	dobin "${FILESDIR}/fragtoo-theme"
 

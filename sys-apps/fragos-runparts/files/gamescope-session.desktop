@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Game Mode (Gamescope)
+Comment=Fragtoo Handheld Gaming Session
+Exec=/usr/bin/gamescope-session
+Type=Application
+DesktopNames=gamescope

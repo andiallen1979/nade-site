@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+ONESHOT="/etc/sddm.conf.d/99-nade-oneshot.conf"
+
+case "${1:-plasma}" in
+    --apply-oneshot)
+        TARGET_USER="${2:?missing user}"
+        SESSION="${3:?missing session}"
+        mkdir -p /etc/sddm.conf.d
+        cat > "${ONESHOT}" <<CONF
+[Autologin]
+User=${TARGET_USER}
+Session=${SESSION}
+Relogin=true
+CONF
+        exit 0
+        ;;
+    --clear-oneshot)
+        rm -f "${ONESHOT}"
+        exit 0
+        ;;
+    plasma|desktop)
+        SESSION="plasma.desktop"
+        ;;
+    gamescope|gamemode)
+        SESSION="gamescope-session.desktop"
+        ;;
+    *)
+        echo "Usage: $0 [plasma|gamescope]" >&2
+        exit 1
+        ;;
+esac
+
+CURRENT_USER="${USER:-$(id -un)}"
+sudo -n /usr/bin/steamos-session-select --apply-oneshot "${CURRENT_USER}" "${SESSION}"
+
+if [ "${SESSION}" = "plasma.desktop" ]; then
+    steam -shutdown 2>/dev/null || pkill -TERM -u "${CURRENT_USER}" gamescope || true
+else
+    qdbus6 org.kde.Shutdown /Shutdown logout 2>/dev/null \
+        || loginctl terminate-session "${XDG_SESSION_ID:-}" 2>/dev/null \
+        || true
+fi

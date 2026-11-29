@@ -1,0 +1,1 @@
+%gamers ALL=(root) NOPASSWD: /usr/bin/steamos-session-select --apply-oneshot *, /usr/bin/steamos-session-select --clear-oneshot
