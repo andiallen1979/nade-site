@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle On-Screen Keyboard
+Comment=Toggle Maliit handheld keyboard on FragOS/nade
+Exec=/usr/bin/fragtoo-osk-toggle
+Icon=input-keyboard
+Terminal=false
+Categories=Utility;Accessibility;
