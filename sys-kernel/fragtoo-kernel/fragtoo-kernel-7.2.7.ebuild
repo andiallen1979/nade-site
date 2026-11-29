@@ -5,12 +5,12 @@ EAPI=8
 
 inherit kernel-build
 
-VALVE_COMMIT="31504582a073"
+VALVE_TAG="7.2.7-valve2"
 
-DESCRIPTION="Fragtoo Linux 7.2.7 kernel with Valve SteamOS 3.9.6 (7.2.7-valve2) config and handles"
-HOMEPAGE="https://gitlab.com/evlaV/linux-integration"
+DESCRIPTION="Fragtoo Linux 7.2.7 kernel with Valve SteamOS 3.9.6 (${VALVE_TAG}) config and handles"
+HOMEPAGE="https://github.com/evlaV/linux-integration"
 SRC_URI="
-	valve? ( https://gitlab.com/evlaV/linux-integration/-/archive/${VALVE_COMMIT}/linux-integration-${VALVE_COMMIT}.tar.bz2 )
+	valve? ( https://github.com/evlaV/linux-integration/archive/refs/tags/${VALVE_TAG}.tar.gz -> linux-integration-${VALVE_TAG}.tar.gz )
 	!valve? ( https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${PV}.tar.xz )
 "
 
@@ -18,6 +18,7 @@ LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="+valve rust debug"
+RESTRICT="mirror"
 
 BDEPEND="
 	dev-libs/openssl
@@ -32,9 +33,11 @@ BDEPEND="
 	)
 "
 
+S="${WORKDIR}/linux-integration-${VALVE_TAG}"
+
 pkg_setup() {
 	if use valve; then
-		S="${WORKDIR}/linux-integration-${VALVE_COMMIT}"
+		S="${WORKDIR}/linux-integration-${VALVE_TAG}"
 	else
 		S="${WORKDIR}/linux-${PV}"
 	fi
@@ -42,6 +45,8 @@ pkg_setup() {
 
 src_prepare() {
 	default
+
+	cp "${FILESDIR}/steamos-7.2.7.config" .config || die
 
 	local variant="gentoo-valve"
 	use valve && variant="valve2-neptune"
@@ -68,7 +73,6 @@ src_prepare() {
 	fi
 
 	local merge_configs=(
-		"${FILESDIR}/steamos-7.2.7.config"
 		"${FILESDIR}/nade-overrides.config"
 		"${WORKDIR}/flags.config"
 	)
