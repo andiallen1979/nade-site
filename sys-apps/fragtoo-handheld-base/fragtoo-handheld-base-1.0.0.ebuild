@@ -43,3 +43,7 @@ pkg_postinst() {
 	udevadm trigger --subsystem-match=misc --attr-match=name=uinput 2>/dev/null || true
 	sysctl --system >/dev/null 2>&1 || true
 }
+
+pkg_postrm() {
+	udev_reload
+}
