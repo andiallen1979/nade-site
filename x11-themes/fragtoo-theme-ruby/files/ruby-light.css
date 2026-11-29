@@ -1,0 +1,2 @@
+:root { --fragtoo-bg: #fbf3f1; --fragtoo-surface: #f2e2e0; --fragtoo-accent: #c43e36; --fragtoo-accent-alt: #d97724; --fragtoo-text: #261616; --fragtoo-muted: #7a5c5a; }
+body, .GamepadUIBase { background-color: var(--fragtoo-bg) !important; background-image: url("file:///usr/share/fragtoo-theme/ruby-light.png") !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; color: var(--fragtoo-text) !important; }

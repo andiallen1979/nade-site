@@ -3,17 +3,21 @@
 
 EAPI=8
 
-inherit git-r3 kernel-build
+inherit kernel-build
+
+VALVE_COMMIT="31504582a073"
 
 DESCRIPTION="Fragtoo Linux 7.2.7 kernel with Valve SteamOS 3.9.6 (7.2.7-valve2) config and handles"
 HOMEPAGE="https://gitlab.com/evlaV/linux-integration"
+SRC_URI="
+	valve? ( https://gitlab.com/evlaV/linux-integration/-/archive/${VALVE_COMMIT}/linux-integration-${VALVE_COMMIT}.tar.bz2 )
+	!valve? ( https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${PV}.tar.xz )
+"
 
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="+valve rust debug"
-
-EGIT_CLONE_TYPE="shallow"
 
 BDEPEND="
 	dev-libs/openssl
@@ -28,15 +32,12 @@ BDEPEND="
 	)
 "
 
-src_unpack() {
+pkg_setup() {
 	if use valve; then
-		EGIT_REPO_URI="https://gitlab.com/evlaV/linux-integration.git"
-		EGIT_COMMIT="31504582a073"
+		S="${WORKDIR}/linux-integration-${VALVE_COMMIT}"
 	else
-		EGIT_REPO_URI="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git"
-		EGIT_COMMIT="v${PV}"
+		S="${WORKDIR}/linux-${PV}"
 	fi
-	git-r3_src_unpack
 }
 
 src_prepare() {

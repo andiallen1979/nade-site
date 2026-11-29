@@ -1,0 +1,2 @@
+:root { --fragtoo-bg: #f3f5fc; --fragtoo-surface: #e4e9f5; --fragtoo-accent: #4a62d8; --fragtoo-accent-alt: #d99a26; --fragtoo-text: #181c2e; --fragtoo-muted: #5c6380; }
+body, .GamepadUIBase { background-color: var(--fragtoo-bg) !important; background-image: url("file:///usr/share/fragtoo-theme/ronan-light.png") !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; color: var(--fragtoo-text) !important; }
