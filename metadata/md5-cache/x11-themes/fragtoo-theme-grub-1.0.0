@@ -1,0 +1,9 @@
+DEFINED_PHASES=install
+DESCRIPTION=Fragtoo 1280x800 GRUB boot background and config drop-in
+EAPI=8
+HOMEPAGE=https://github.com/andiallen1979/nade-site
+KEYWORDS=~amd64 amd64
+LICENSE=MIT
+RDEPEND=!<x11-themes/fragtoo-theme-2.0.0
+SLOT=0
+_md5_=7e7c3a2349a5c5ee68ff36fcc880a557

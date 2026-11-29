@@ -1,0 +1,9 @@
+DEFINED_PHASES=install
+DESCRIPTION=One-tap passwordless handheld SDDM theme for nade
+EAPI=8
+HOMEPAGE=https://github.com/andiallen1979/nade-site
+KEYWORDS=~amd64 amd64
+LICENSE=MIT
+RDEPEND=gui-apps/sddm sys-apps/fragos-runparts[nopass]
+SLOT=0
+_md5_=8101665a4f4d952656a5436d65df6d76

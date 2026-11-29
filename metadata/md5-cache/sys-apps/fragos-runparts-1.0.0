@@ -1,0 +1,10 @@
+DEFINED_PHASES=install postinst postrm
+DESCRIPTION=FragOS/nade runtime session hooks, multi-user Game Mode switcher, SDDM PAM policy, and Flathub first-boot
+EAPI=8
+HOMEPAGE=https://github.com/andiallen1979/nade-site
+IUSE=+nopass +gamemode +flatpak
+KEYWORDS=~amd64 amd64
+LICENSE=MIT
+RDEPEND=sys-apps/acl gamemode? ( gui-wm/gamescope ) flatpak? ( sys-apps/flatpak kde-plasma/discover[flatpak] )
+SLOT=0
+_md5_=e866863bd4fbe951f98bcb01deba3308

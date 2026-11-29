@@ -1,0 +1,9 @@
+DEFINED_PHASES=install postinst
+DESCRIPTION=Steam Deck GRUB kernel parameters and drop-in loader for nade
+EAPI=8
+HOMEPAGE=https://github.com/andiallen1979/nade-site
+KEYWORDS=~amd64 amd64
+LICENSE=MIT
+RDEPEND=sys-boot/grub
+SLOT=0
+_md5_=e48ec13d1a716917d82ded1a999b07eb

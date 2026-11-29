@@ -1,0 +1,9 @@
+DEFINED_PHASES=install
+DESCRIPTION=Fragtoo Ronan, Ruby, and dynamic Plasma 6 wallpapers (1280x800)
+EAPI=8
+HOMEPAGE=https://github.com/andiallen1979/nade-site
+KEYWORDS=~amd64 amd64
+LICENSE=MIT
+RDEPEND=!<x11-themes/fragtoo-theme-2.0.0
+SLOT=0
+_md5_=2f3ebea1586056b3bdbc0ce0407a1ba4

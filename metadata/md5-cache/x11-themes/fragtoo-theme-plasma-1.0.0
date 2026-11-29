@@ -1,0 +1,9 @@
+DEFINED_PHASES=install
+DESCRIPTION=Fragtoo Ronan/Ruby CSS themes and Plasma theme switcher
+EAPI=8
+HOMEPAGE=https://github.com/andiallen1979/nade-site
+KEYWORDS=~amd64 amd64
+LICENSE=MIT
+RDEPEND=!<x11-themes/fragtoo-theme-2.0.0
+SLOT=0
+_md5_=90cbef0acfe5184bb4227a673d8cde11
