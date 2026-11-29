@@ -2,13 +2,19 @@
 set -euo pipefail
 
 service_name="maliit-server.service"
+uid="$(id -u)"
+bus_sock="${XDG_RUNTIME_DIR:-/run/user/${uid}}/bus}"
 
-if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet "${service_name}" 2>/dev/null; then
+have_user_systemd() {
+	[[ -d /run/systemd/system ]] && [[ -S "${bus_sock}" ]] && command -v systemctl >/dev/null 2>&1
+}
+
+if have_user_systemd && systemctl --user is-active --quiet "${service_name}" 2>/dev/null; then
 	systemctl --user stop "${service_name}"
-elif command -v systemctl >/dev/null 2>&1; then
+elif have_user_systemd; then
 	systemctl --user start "${service_name}"
 elif pgrep -x maliit-server >/dev/null 2>&1; then
 	pkill -x maliit-server
 else
-	exec maliit-server
+	maliit-server >/dev/null 2>&1 &
 fi
